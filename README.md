@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/appeler/parsernaam/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/parsernaam/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/parsernaam.svg)](https://pypi.org/project/parsernaam/)
-[![Downloads](https://static.pepy.tech/badge/parsernaam)](https://pepy.tech/project/parsernaam)
+[![Downloads](https://static.pepy.tech/badge/parsernaam)](https://pepy.tech/projects/parsernaam)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97-models-yellow)](https://huggingface.co/gojiberries/parsernaam)
 
 Parsernaam uses two character-level LSTM classifiers to label a single token as
@@ -173,3 +173,17 @@ Rajashekar Chintalapati and Gaurav Sood
 
 Parsernaam is released under the
 [MIT License](https://github.com/appeler/parsernaam/blob/main/LICENSE).
+
+<!-- adjacent:start -->
+
+## 🔗 Adjacent Repositories
+
+- [appeler/naamkaran](https://github.com/appeler/naamkaran) — generative model for names
+- [appeler/nom-de-broom](https://github.com/appeler/nom-de-broom) — Deduplicate and parse list of \`dirty names'
+- [appeler/pranaam](https://github.com/appeler/pranaam) — pranaam: predict religion based on name
+- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Canonical package for name-based race and ethnicity estimates using Census, voter-file, and Wikipedia/Wikidata models.
+- [appeler/ethnicolr2](https://github.com/appeler/ethnicolr2) — Maintenance-only preservation of legacy name-based race and ethnicity models. Use appeler/ethnicolr for new projects.
+
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
+
+<!-- adjacent:end -->
