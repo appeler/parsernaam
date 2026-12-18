@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "parsernaam"
 version = "0.4.0"
-description = "ML-assisted first/last ordering for name strings"
+description = "Parse full-name strings into first and last name, and detect name order, with a character-level model"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
@@ -21,7 +21,8 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Text Processing :: Linguistic",
-  "Topic :: Utilities"
+  "Topic :: Utilities",
+  "Intended Audience :: Science/Research"
 ]
 keywords = ["name-parser", "names", "machine-learning", "nlp", "lstm", "pytorch"]
 dependencies = [
