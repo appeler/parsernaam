@@ -28,24 +28,24 @@ keywords = ["name-parser", "names", "machine-learning", "nlp", "lstm", "pytorch"
 dependencies = [
   "torch>=2.13,<3",
   "safetensors>=0.7,<1",
-  "pandas>=3,<4",
-  "huggingface-hub>=1.27",
+  "pandas>=3.1.2,<4",
+  "huggingface-hub>=2.7.0",
   "pyarrow>=25",
 ]
 license-files = ["LICENSE"]
 
 [project.optional-dependencies]
 web = [
-    "gradio>=6.24,<7",
+    "gradio>=6.33.0,<7",
 ]
 
 [dependency-groups]
 train = ["numpy>=2", "pyarrow>=25"]
-dev = ["pytest>=7.0", "pytest-cov>=4.0", "pytest-xdist>=3.0", "ruff>=0.7.0", "pre-commit>=3.0", "pyright>=1.1.390", "pydoclint>=0.5"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "pytest-xdist>=3.0", "ruff>=0.17.7", "pre-commit>=3.0", "pyright>=1.1.390", "pydoclint>=0.5"]
 docs = [
     "sphinx>=7.0",
     "furo>=2024.1.29",
-    "sphinx-autodoc-typehints>=1.25",
+    "sphinx-autodoc-typehints>=3.17.10",
     "sphinx-copybutton>=0.5",
     "myst-parser>=2.0",
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
