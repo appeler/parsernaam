@@ -189,4 +189,12 @@ audit_ignore = [
     "CVE-2026-112901",
     "CVE-2026-114501",
     "GHSA-78g4-xqwv-q3g8",
+    # orjson advisories PYSEC-2026-4403..4406 (key substitution in loads, heap
+    # overflow in dumps). No fixed release exists: 3.13.0 is the latest and the
+    # last affected version (OSV, checked 2026-12-18). orjson arrives only via
+    # the [web] extra's gradio, used by the optional web demo. Remove when orjson publishes a fix.
+    "PYSEC-2026-4403",
+    "PYSEC-2026-4404",
+    "PYSEC-2026-4405",
+    "PYSEC-2026-4406",
 ]
