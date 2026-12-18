@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "parsernaam"
 version = "0.4.0"
-description = "ML-assisted first/last ordering for name strings"
+description = "Parse full-name strings into first and last name, and detect name order, with a character-level model"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
@@ -21,7 +21,8 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Text Processing :: Linguistic",
-  "Topic :: Utilities"
+  "Topic :: Utilities",
+  "Intended Audience :: Science/Research"
 ]
 keywords = ["name-parser", "names", "machine-learning", "nlp", "lstm", "pytorch"]
 dependencies = [
@@ -188,4 +189,12 @@ audit_ignore = [
     "CVE-2026-112901",
     "CVE-2026-114501",
     "GHSA-78g4-xqwv-q3g8",
+    # orjson advisories PYSEC-2026-4403..4406 (key substitution in loads, heap
+    # overflow in dumps). No fixed release exists: 3.13.0 is the latest and the
+    # last affected version (OSV, checked 2026-12-18). orjson arrives only via
+    # the [web] extra's gradio, used by the optional web demo. Remove when orjson publishes a fix.
+    "PYSEC-2026-4403",
+    "PYSEC-2026-4404",
+    "PYSEC-2026-4405",
+    "PYSEC-2026-4406",
 ]
