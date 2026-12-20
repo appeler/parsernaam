@@ -5,6 +5,8 @@ from collections.abc import Sequence
 import torch
 from torch import nn
 
+from parsernaam.model import _native_lstm_kernel
+
 
 class LegacyLSTM(nn.Module):
     """Read the final padded timestep used by the original published weights."""
@@ -21,7 +23,8 @@ class LegacyLSTM(nn.Module):
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         """Classify the hidden state after trailing padding."""
-        outputs, _ = self.lstm(self.embedding(inputs))
+        with _native_lstm_kernel():
+            outputs, _ = self.lstm(self.embedding(inputs))
         return self.softmax(self.fc(outputs[:, -1, :]))
 
 
