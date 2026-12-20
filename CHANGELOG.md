@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Parsing one name no longer fails on Apple Silicon with torch 2.16 ("could not
+  create a primitive"). torch 2.16 sends CPU LSTMs through oneDNN, which
+  fails on a batch of one
+  ([pytorch#210121](https://github.com/pytorch/pytorch/issues/210121)); the
+  LSTM now runs on torch's native kernel, as it did under torch 2.15.
+
 ## [0.4.0] - 2026-09-29
 
 ### Fixed

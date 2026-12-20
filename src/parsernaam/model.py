@@ -1,7 +1,28 @@
 """LSTM model architecture used for name classification."""
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+
 import torch
 import torch.nn as nn
+
+
+@contextmanager
+def _native_lstm_kernel() -> Iterator[None]:
+    """Run an LSTM on torch's native CPU kernel instead of oneDNN.
+
+    torch 2.16 on Apple Silicon sends CPU LSTMs through oneDNN, which fails on
+    a batch of one with gradients off ("could not create a primitive"):
+    https://github.com/pytorch/pytorch/issues/210121. The native kernel is what
+    torch 2.15 used on these machines. torch.backends.mkldnn.flags() is avoided
+    because it also resets oneDNN's TF32 setting and warns on every call.
+    """
+    enabled = torch.backends.mkldnn.enabled
+    torch.backends.mkldnn.enabled = False
+    try:
+        yield
+    finally:
+        torch.backends.mkldnn.enabled = enabled
 
 
 class LSTM(nn.Module):
@@ -50,5 +71,6 @@ class LSTM(nn.Module):
         packed = nn.utils.rnn.pack_padded_sequence(
             embedded, lengths, batch_first=True, enforce_sorted=False
         )
-        _, (hidden, _) = self.lstm(packed)
+        with _native_lstm_kernel():
+            _, (hidden, _) = self.lstm(packed)
         return self.softmax(self.fc(hidden[-1]))
