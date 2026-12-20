@@ -4,8 +4,8 @@ build-backend = "uv_build"
 
 [project]
 name = "parsernaam"
-version = "0.4.0"
-description = "Parse full-name strings into first and last name, and detect name order, with a character-level model"
+version = "0.5.0"
+description = "Tell first names from last names, and first-last from last-first order, in name strings with a character-level model"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
