@@ -6,6 +6,6 @@ authors:
 - family-names: "Sood"
   given-names: "Gaurav"
 title: "parsernaam: name parser"
-version: 0.4.0
-date-released: 2026-09-29
+version: "0.5.0"
+date-released: "2026-12-19"
 url: "https://github.com/appeler/parsernaam"

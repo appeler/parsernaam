@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-19
+
+### Changed
+
+- Requires Python 3.13 or later; 0.4.0 supported 3.12. Python 3.12 users
+  should stay on 0.4.0.
+- Raises dependency floors: pandas 3.1.2 and huggingface-hub 2.7.0, and
+  gradio 6.33.0 for the `web` extra.
+- The PyPI summary says what the package does: tell first names from last
+  names, and first-last from last-first order. Gaurav Sood's email address
+  is no longer in the author metadata.
+- The documentation home page's title is the README heading.
+
 ### Fixed
 
 - Parsing one name no longer fails on Apple Silicon with torch 2.16 ("could not
