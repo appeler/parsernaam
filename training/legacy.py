@@ -5,8 +5,6 @@ from collections.abc import Sequence
 import torch
 from torch import nn
 
-from parsernaam.model import _native_lstm_kernel
-
 
 class LegacyLSTM(nn.Module):
     """Read the final padded timestep used by the original published weights."""
@@ -23,8 +21,14 @@ class LegacyLSTM(nn.Module):
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         """Classify the hidden state after trailing padding."""
-        with _native_lstm_kernel():
-            outputs, _ = self.lstm(self.embedding(inputs))
+        # torch 2.16 on Apple Silicon runs CPU LSTMs through oneDNN, which
+        # fails on a batch of one with gradients off ("could not create a
+        # primitive"; https://github.com/pytorch/pytorch/issues/210121). Two
+        # copies of the row avoid that kernel without touching torch's
+        # process-wide backend flags, which other threads share.
+        if inputs.shape[0] == 1:
+            return self.forward(inputs.expand(2, -1))[:1]
+        outputs, _ = self.lstm(self.embedding(inputs))
         return self.softmax(self.fc(outputs[:, -1, :]))
 
 
