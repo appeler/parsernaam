@@ -1,9 +1,12 @@
 """Historical model and encoding for evaluation of pre-0.4 weights."""
 
-from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
 import torch
 from torch import nn
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class LegacyLSTM(nn.Module):

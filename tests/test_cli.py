@@ -1,11 +1,14 @@
 """Command-line interface contracts."""
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import pandas as pd
 
 from parsernaam.parse import main
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_cli_uses_selected_column_and_typed_parquet(

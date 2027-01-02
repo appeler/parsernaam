@@ -3,9 +3,12 @@
 import re
 import string
 import unicodedata
-from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
 import torch
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 VOCABULARY = string.ascii_letters + "' -"
 
