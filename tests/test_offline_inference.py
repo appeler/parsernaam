@@ -1,7 +1,7 @@
 """Offline inference tests with structurally valid deterministic artifacts."""
 
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pyarrow as pa
@@ -14,6 +14,9 @@ from parsernaam import parse_names
 from parsernaam.config import ModelConfig
 from parsernaam.model import LSTM
 from parsernaam.parse import ParseNames
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @pytest.fixture

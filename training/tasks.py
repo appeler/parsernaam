@@ -1,9 +1,13 @@
 """Source-field labels shared by training and evaluation, never by baselines."""
 
+from typing import TYPE_CHECKING
+
 import numpy as np
-import pandas as pd
 
 from .prepare import single_rows
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 def tasks(records: pd.DataFrame, seed: int) -> dict[str, pd.DataFrame]:
