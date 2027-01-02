@@ -3,12 +3,9 @@
 import re
 import string
 import unicodedata
-from typing import TYPE_CHECKING
+from collections.abc import Sequence  # noqa: TC003 - runtime annotation inspection
 
 import torch
-
-if TYPE_CHECKING:
-    from collections.abc import Sequence
 
 VOCABULARY = string.ascii_letters + "' -"
 
