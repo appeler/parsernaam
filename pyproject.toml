@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "parsernaam"
-version = "0.5.0"
+version = "0.6.0"
 description = "Tell first names from last names, and first-last from last-first order, in name strings with a character-level model"
 readme = "README.md"
 requires-python = ">=3.14"

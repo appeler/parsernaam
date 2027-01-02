@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2027-01-02
+
+- Require Python 3.14 or later. Users of earlier Python versions can stay on 0.5.0.
+- Keep the batch encoder's type annotations available at runtime.
+
 ## [0.5.0] - 2026-12-19
 
 ### Changed
